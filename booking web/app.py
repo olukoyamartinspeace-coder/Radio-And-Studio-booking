@@ -27,7 +27,7 @@ def add_slot():
 
 @app.route('/bookingdetails')
 def booking_details():
-    return render_template('booking-detail.html')
+    return render_template('booking_details.html')
 
 @app.route('/bookings')
 def bookings():
@@ -45,6 +45,10 @@ def slot():
 def booking():
     return render_template('book.html')
 
+@app.route('/book.html')
+def book_html():
+    return render_template('book.html')
+
 @app.route('/studio')
 def studio():
     return render_template('studio.html')
@@ -55,6 +59,22 @@ def get_slots():
     date = request.args.get('date')
     # Filter slots based on date if needed, for now return all
     return jsonify(slots)
+
+@app.route('/api/book', methods=['POST'])
+def book_slot():
+    data = request.json
+    slot_id = int(data.get('slotId')) # Ensure ID is int
+    
+    # Find slot and update status
+    for slot in slots:
+        if slot['id'] == slot_id:
+            if slot['status'] == 'booked':
+                return jsonify({"success": False, "message": "Slot already booked"}), 400
+            slot['status'] = 'booked'
+            # In a real app, we would save user details here too
+            return jsonify({"success": True, "message": "Booking confirmed"})
+            
+    return jsonify({"success": False, "message": "Slot not found"}), 404
 
 if __name__ == '__main__':
     app.run(debug=True)
