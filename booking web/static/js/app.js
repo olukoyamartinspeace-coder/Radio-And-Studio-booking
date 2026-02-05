@@ -30,7 +30,7 @@ const init = () => {
     const adminBtn = document.getElementById('admin-login-btn');
     if (adminBtn) {
         adminBtn.addEventListener('click', () => {
-            window.location.href = '/templates/admin/dashboard.html';
+            window.location.href = '/dashboard';
         });
     }
 

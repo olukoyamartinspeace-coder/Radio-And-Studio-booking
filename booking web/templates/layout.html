@@ -1,22 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Studio & Radio Slot Booking System{% endblock %}</title>
-    <meta name="description" content="Book your studio or radio slot seamlessly. Professional environment, state-of-the-art equipment.">
-    
+    <meta name="description"
+        content="Book your studio or radio slot seamlessly. Professional environment, state-of-the-art equipment.">
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <!-- Custom CSS -->
     <link rel="stylesheet" href="/static/css/styles.css">
-    
+
     <!-- Icons (Lucide via UNPKG for lightweight usage without npm yet, or simple SVG) -->
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
+
 <body>
     <div class="app-container">
         <!-- Navigation -->
@@ -28,21 +31,22 @@
             <nav class="nav-links">
                 <a href="/">Home</a>
                 <a href="/studio">Studios</a>
-                <a href="/book">Book Now</a>
+                
             </nav>
             <div class="nav-actions">
                 <button class="btn btn-primary" onclick="window.location.href='/studio'">Get Started</button>
                 <!-- Admin Login trigger -->
-                <button class="btn btn-ghost" id="admin-login-btn" onclick="window.location.href='/admin'"><i data-lucide="lock"></i></button>
+                <button class="btn btn-ghost" id="admin-login-btn" onclick="window.location.href='/admin'"><i
+                        data-lucide="lock"></i></button>
             </div>
         </header>
 
         <div>
             <!-- Main Content Block -->
-            {% block content %}       
+            {% block content %}
             {% endblock %}
         </div>
-        
+
         <!-- Footer -->
         <footer class="footer">
             <div class="footer-content">
@@ -104,4 +108,5 @@
         lucide.createIcons();
     </script>
 </body>
+
 </html>
